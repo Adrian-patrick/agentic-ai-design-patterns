@@ -1,0 +1,23 @@
+[project]
+name = "agentic-ai-design-patterns"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    # Pinned to 1.x: the pattern graphs pass run_end_type to pydantic_graph.Graph.
+    # pydantic-graph 2.x removed the run_end_type argument, so the code does not
+    # work with 2.x.
+    "pydantic-ai-slim[openai]>=1,<2",
+    "python-dotenv>=1.0",
+    "ddgs>=9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
